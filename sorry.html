@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sorry Laxmi ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      overflow:hidden;
+
+      background:
+      linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+
+      position:relative;
+
+      padding:20px;
+    }
+
+    /* Background Glow */
+
+    .blur{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(90px);
+
+      animation:float 8s infinite alternate ease-in-out;
+    }
+
+    .blur1{
+      width:300px;
+      height:300px;
+
+      background:#ff00ff;
+
+      top:-120px;
+      left:-120px;
+    }
+
+    .blur2{
+      width:320px;
+      height:320px;
+
+      background:#00f5ff;
+
+      bottom:-140px;
+      right:-120px;
+    }
+
+    @keyframes float{
+
+      from{
+        transform:translateY(0px);
+      }
+
+      to{
+        transform:translateY(-40px);
+      }
+    }
+
+    /* Floating Hearts */
+
+    .hearts{
+      position:absolute;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+
+      overflow:hidden;
+
+      pointer-events:none;
+    }
+
+    .hearts span{
+      position:absolute;
+
+      bottom:-50px;
+
+      font-size:22px;
+
+      color:#ff4d6d;
+
+      animation:heartFloat 6s linear infinite;
+
+      opacity:0;
+    }
+
+    .hearts span:nth-child(1){
+      left:10%;
+      animation-delay:0s;
+    }
+
+    .hearts span:nth-child(2){
+      left:25%;
+      animation-delay:2s;
+    }
+
+    .hearts span:nth-child(3){
+      left:50%;
+      animation-delay:4s;
+    }
+
+    .hearts span:nth-child(4){
+      left:75%;
+      animation-delay:1s;
+    }
+
+    .hearts span:nth-child(5){
+      left:90%;
+      animation-delay:3s;
+    }
+
+    @keyframes heartFloat{
+
+      0%{
+        transform:translateY(0) scale(0.5);
+        opacity:0;
+      }
+
+      20%{
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-110vh) scale(1.5);
+        opacity:0;
+      }
+    }
+
+    /* Card */
+
+    .card{
+
+      width:100%;
+      max-width:420px;
+
+      padding:40px 30px;
+
+      text-align:center;
+
+      border-radius:30px;
+
+      position:relative;
+
+      color:white;
+
+      background:rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(16px);
+
+      border:1px solid rgba(255,255,255,0.15);
+
+      z-index:10;
+
+      overflow:hidden;
+
+      animation:popup 1s ease;
+
+      box-shadow:
+      0 0 30px rgba(0,245,255,0.2);
+    }
+
+    @keyframes popup{
+
+      from{
+        opacity:0;
+        transform:scale(0.7);
+      }
+
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    /* Neon Glow Border */
+
+    .card::before{
+
+      content:"";
+
+      position:absolute;
+
+      top:-3px;
+      left:-3px;
+      right:-3px;
+      bottom:-3px;
+
+      border-radius:32px;
+
+      background:linear-gradient(
+      45deg,
+      #00f5ff,
+      #ff00ff,
+      #ff4d6d,
+      #00f5ff
+      );
+
+      background-size:400%;
+
+      z-index:-1;
+
+      filter:blur(18px);
+
+      animation:glow 10s linear infinite;
+    }
+
+    @keyframes glow{
+
+      0%{
+        background-position:0 0;
+      }
+
+      50%{
+        background-position:300% 0;
+      }
+
+      100%{
+        background-position:0 0;
+      }
+    }
+
+    .emoji{
+      font-size:70px;
+
+      animation:bounce 2s infinite;
+    }
+
+    @keyframes bounce{
+
+      0%,100%{
+        transform:translateY(0);
+      }
+
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    h1{
+      margin-top:15px;
+
+      font-size:42px;
+
+      line-height:1.2;
+    }
+
+    .name{
+      color:#00f5ff;
+    }
+
+    p{
+      margin-top:18px;
+
+      line-height:1.8;
+
+      font-size:15px;
+
+      opacity:0.9;
+    }
+
+    button{
+
+      margin-top:30px;
+
+      width:100%;
+
+      padding:15px;
+
+      border:none;
+
+      border-radius:40px;
+
+      background:#00f5ff;
+
+      color:black;
+
+      font-size:16px;
+
+      font-weight:700;
+
+      cursor:pointer;
+
+      transition:0.3s;
+    }
+
+    button:hover{
+
+      transform:translateY(-5px);
+
+      box-shadow:0 0 25px #00f5ff;
+    }
+
+    button:active{
+      transform:scale(0.96);
+    }
+
+    /* Popup */
+
+    .popup{
+
+      position:fixed;
+
+      top:50%;
+      left:50%;
+
+      transform:translate(-50%,-50%) scale(0);
+
+      width:90%;
+      max-width:350px;
+
+      background:white;
+
+      color:black;
+
+      padding:30px 25px;
+
+      border-radius:25px;
+
+      text-align:center;
+
+      z-index:100;
+
+      transition:0.5s ease;
+
+      box-shadow:0 0 40px rgba(0,0,0,0.4);
+    }
+
+    .popup.active{
+      transform:translate(-50%,-50%) scale(1);
+    }
+
+    .popup h2{
+
+      color:#ff4d6d;
+
+      margin-bottom:12px;
+
+      font-size:28px;
+    }
+
+    .popup p{
+
+      color:#444;
+
+      font-size:15px;
+
+      line-height:1.8;
+    }
+
+    .close-btn{
+
+      margin-top:20px;
+
+      background:#ff4d6d;
+
+      color:white;
+    }
+
+    .close-btn:hover{
+      box-shadow:0 0 20px #ff4d6d;
+    }
+
+    /* Mobile Responsive */
+
+    @media(max-width:500px){
+
+      .card{
+        padding:35px 22px;
+      }
+
+      h1{
+        font-size:32px;
+      }
+
+      p{
+        font-size:14px;
+      }
+
+      .emoji{
+        font-size:60px;
+      }
+
+      .popup{
+        padding:25px 20px;
+      }
+
+      .popup h2{
+        font-size:24px;
+      }
+
+      .popup p{
+        font-size:14px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- Background Glow -->
+
+  <div class="blur blur1"></div>
+  <div class="blur blur2"></div>
+
+  <!-- Floating Hearts -->
+
+  <div class="hearts">
+
+    <span>❤️</span>
+    <span>💖</span>
+    <span>💕</span>
+    <span>💘</span>
+    <span>❤️</span>
+
+  </div>
+
+  <!-- Main Card -->
+
+  <div class="card">
+
+    <div class="emoji">🥺</div>
+
+    <h1>
+      Sorry
+      <span class="name">Laxmi Verma</span>
+      ❤️
+    </h1>
+
+    <p>
+      I know I made mistakes and hurt your feelings.
+      But honestly, you are very special to me.
+      I never wanted distance between us.
+      Please forgive me and smile again. 💕
+    </p>
+
+    <button onclick="openPopup()">
+      Click Here 💙
+    </button>
+
+  </div>
+
+  <!-- Popup -->
+
+  <div class="popup" id="popup">
+
+    <h2>Forgive Me 🥺</h2>
+
+    <p>
+      Laxmi,
+      you truly matter to me.
+      Your smile means everything.
+      I’m really sorry for hurting you.
+      I hope we can make beautiful memories again. ❤️
+    </p>
+
+    <button class="close-btn" onclick="closePopup()">
+      Close 💕
+    </button>
+
+  </div>
+
+  <!-- Song -->
+
+  <audio id="song">
+
+    <source
+      src="WhatsApp Audio 2026-06-02 at 7.23.47 PM.mpeg"
+      type="audio/mpeg">
+
+  </audio>
+
+  <script>
+
+    const popup = document.getElementById("popup");
+
+    const song = document.getElementById("song");
+
+    function openPopup(){
+
+      popup.classList.add("active");
+
+      song.play();
+
+    }
+
+    function closePopup(){
+
+      popup.classList.remove("active");
+
+      song.pause();
+
+      song.currentTime = 0;
+    }
+
+  </script>
+
+</body>
+</html>
